@@ -12,6 +12,10 @@ npm run build    # gera a pasta dist/
 
 Configuração em `src/config.js` (WhatsApp, Instagram, texto de atendimento). A loja é só virtual, sem endereço físico. A URL da planilha vem de `VITE_CSV_URL` (arquivo `.env`); sem ela, usa a planilha publicada definida em `src/config.js`.
 
+## Verificação automática (CI)
+
+Cada pull request roda [`ci.yml`](.github/workflows/ci.yml): testes (`npm test`) e build (`npm run build`). A `master` só recebe mudança por PR com o CI verde; o merge dispara a publicação ([`deploy.yml`](.github/workflows/deploy.yml)).
+
 ## Antes de publicar
 - [ ] Conferir o número de WhatsApp e o texto de atendimento em `src/config.js`.
 - [ ] Definir `VITE_CSV_URL` (link CSV da planilha publicada).
